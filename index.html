@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>بحث حول إنستغرام 📱</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI", Arial;
+}
+
+body{
+background:#000;
+color:#eee;
+line-height:1.9;
+}
+
+/* خلفية */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* العنوان */
+header{
+text-align:center;
+padding:50px 20px 10px;
+}
+
+header h1{
+font-size:36px;
+color:#00aaff;
+}
+
+/* الحاوية */
+.paper{
+width:90%;
+max-width:900px;
+margin:40px auto;
+display:flex;
+flex-direction:column;
+gap:30px; /* 🔥 هذا أهم شيء للفصل بين الأقسام */
+}
+
+/* كل قسم بطاقة مستقلة بالكامل */
+.section{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 25px rgba(0,0,0,0.4);
+transition:0.3s;
+
+/* 🔥 فصل كامل */
+margin:0; /* مهم حتى ما يتداخل */
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.section:hover{
+transform:scale(1.02);
+box-shadow:0 0 30px rgba(0,150,255,0.5);
+border-color:rgba(0,150,255,0.4);
+}
+
+.section h2{
+color:#00aaff;
+margin-bottom:10px;
+}
+
+ul{
+padding-right:20px;
+}
+
+li{
+margin-bottom:8px;
+}
+
+/* فوتر */
+footer{
+text-align:center;
+padding:30px;
+opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+<h1>📚 بحث حول إنستغرام</h1>
+</header>
+
+<div class="paper">
+
+<div class="section">
+<h2>📸 مقدمة</h2>
+<p>إنستغرام من أشهر منصات التواصل الاجتماعي التي يستخدمها الملايين يوميًا لمشاركة الصور والفيديوهات.</p>
+</div>
+
+<div class="section">
+<h2>📱 تعريف إنستغرام</h2>
+<p>إنستغرام هو تطبيق تواصل اجتماعي تم إطلاقه سنة 2010، ويُعد من أكثر المنصات انتشارًا في العالم.
+يتيح للمستخدمين نشر الصور ومقاطع الفيديو ومشاركتها مع الآخرين، بالإضافة إلى خاصية القصص (Stories) والبث المباشر (Live).
+كما يوفر إمكانية التفاعل عبر الإعجابات والتعليقات والمراسلات الخاصة، مما يجعله وسيلة تواصل سريعة وفعالة بين المستخدمين.
+ويُستخدم أيضًا في مجالات متعددة مثل الإعلام الرقمي والتسويق الإلكتروني وصناعة المحتوى.</p>
+</div>
+
+<div class="section">
+<h2>✅ إيجابيات إنستغرام</h2>
+<ul>
+<li>يساعد على التواصل السريع مع الأصدقاء والعائلة في أي وقت ومن أي مكان.</li>
+<li>يُعتبر منصة قوية للتسويق الإلكتروني وبناء العلامات التجارية</li>
+<li>يتيح للمستخدمين التعبير عن أنفسهم من خلال الصور والفيديوهات</li>
+<li>يساعد في اكتشاف المحتوى الإبداعي وصناع المحتوى الموهوبين</li>
+<li>يوفر فرصًا للعمل عبر الإنترنت مثل الإعلانات والترويج.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>❌ سلبيات إنستغرام</h2>
+<ul>
+<li>إضاعة الوقت</li>
+<li>الإدمان</li>
+<li>تأثير نفسي سلبي</li>
+<li>مشاكل الخصوصية</li>
+<li>انتشار المحتوى غير المناسب أو المضلل.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>📌 خاتمة</h2>
+<p>إنستغرام أداة قوية للتواصل، لكن يجب استخدامه باعتدال لتحقيق الفائدة وتجنب الأضرار.</p>
+</div>
+
+</div>
+
+<footer>
+    ✨ إعداد الطالبان✨<br>
+حدود ايوب<br>
+عمر عبد الكافي<br>
+✨نرجى ان ينال اعجابك✨
+
+</footer>
+
+
+<script>
+// نجوم خلفية بسيطة
+const c=document.getElementById("bg");
+const ctx=c.getContext("2d");
+
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<120;i++){
+stars.push({
+x:Math.random()*c.width,
+y:Math.random()*c.height,
+v:Math.random()*0.6
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,c.width,c.height);
+
+stars.forEach(s=>{
+ctx.fillStyle="white";
+ctx.fillRect(s.x,s.y,2,2);
+
+s.y+=s.v;
+if(s.y>c.height){s.y=0;}
+});
+
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html> 
